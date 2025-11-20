@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA BOT - الرئيسية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="15" stroke="#00C48C" stroke-width="2"/>
+                        <path d="M12 10L20 16L12 22V10Z" fill="#00C48C"/>
+                    </svg>
+                </div>
+                <h1>ALPHA BOT</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active" data-lang-key="nav_home">الرئيسية</a>
+                <a href="bot.html" class="nav-link" data-lang-key="nav_bot">محرك البوت</a>
+                <a href="history.html" class="nav-link" data-lang-key="nav_history">سجل التداول</a>
+                <div class="language-switcher">
+                    <button class="lang-btn" data-lang="ar">AR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- بطاقة رصيد المحفظة -->
+            <section class="card wallet-card">
+                <div class="wallet-header">
+                    <h2 data-lang-key="wallet_balance">رصيد المحفظة</h2>
+                    <div class="wallet-actions">
+                        <button class="btn btn-secondary" data-lang-key="withdraw">سحب</button>
+                        <button class="btn btn-primary" id="depositBtn" data-lang-key="deposit">إيداع</button>
+                    </div>
+                </div>
+                <div class="wallet-balance">
+                    <span class="balance-amount">$0.00</span>
+                    <span class="balance-change positive">+0.0%</span>
+                </div>
+            </section>
+
+            <!-- بطاقة الأرباح اللحظية -->
+            <section class="card pnl-card">
+                <div class="pnl-header">
+                    <h2 data-lang-key="live_profit">الأرباح اللحظية</h2>
+                    <span class="pnl-amount positive" id="totalProfit">+$0.00</span>
+                </div>
+                <div class="live-profits-container">
+                    <div class="profits-scroll" id="profitsScroll">
+                        <!-- سيتم تعبئتها بالبيانات المتحركة عبر JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- توصيات البوت -->
+            <section class="card signals-card">
+                <h2 data-lang-key="bot_signals">توصيات البوت</h2>
+                <div class="signals-list">
+                    <div class="signal-item">
+                        <div class="signal-pair">
+                            <span class="pair-name">BTC/USDT</span>
+                            <span class="confidence positive">92%</span>
+                        </div>
+                        <div class="signal-direction up">↑</div>
+                    </div>
+                    <div class="signal-item">
+                        <div class="signal-pair">
+                            <span class="pair-name">ETH/USDT</span>
+                            <span class="confidence positive">87%</span>
+                        </div>
+                        <div class="signal-direction up">↑</div>
+                    </div>
+                    <div class="signal-item">
+                        <div class="signal-pair">
+                            <span class="pair-name">ADA/USDT</span>
+                            <span class="confidence negative">76%</span>
+                        </div>
+                        <div class="signal-direction down">↓</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- خطط التداول -->
+            <section class="card plans-card">
+                <h2 data-lang-key="trading_plans">خطط التداول</h2>
+                <div class="plans-grid">
+                    <div class="plan-item special-offer-plan" data-plan="first-deposit" id="firstDepositPlan">
+                        <div class="plan-header">
+                            <h3 data-lang-key="days_24_offer">عرض الإيداع الأول – Bonus 15 يوم</h3>
+                            <span class="plan-badge" data-lang-key="best_offer">الأفضل</span>
+                        </div>
+                        <div class="plan-daily" data-lang-key="first_deposit_bonus">Bonus 20% للإيداع فوق 500 USDT</div>
+                        <button class="btn btn-outline select-plan" data-lang-key="select_plan">اختيار الخطة</button>
+                    </div>
+                    <div class="plan-item" data-plan="3d">
+                        <h3 data-lang-key="plan_3d">3 أيام</h3>
+                        <div class="plan-daily" data-lang-key="daily_3d">1.8% يومياً</div>
+                        <button class="btn btn-outline select-plan" data-lang-key="select_plan">اختيار الخطة</button>
+                    </div>
+                    <div class="plan-item" data-plan="7d">
+                        <h3 data-lang-key="plan_7d">7 أيام</h3>
+                        <div class="plan-daily" data-lang-key="daily_7d">1.5% يومياً</div>
+                        <button class="btn btn-outline select-plan" data-lang-key="select_plan">اختيار الخطة</button>
+                    </div>
+                    <div class="plan-item" data-plan="30d">
+                        <h3 data-lang-key="plan_30d">30 يوم</h3>
+                        <div class="plan-daily" data-lang-key="daily_30d">1.2% يومياً</div>
+                        <button class="btn btn-outline select-plan" data-lang-key="select_plan">اختيار الخطة</button>
+                    </div>
+                    <div class="plan-item" data-plan="60d">
+                        <h3 data-lang-key="plan_60d">60 يوم</h3>
+                        <div class="plan-daily" data-lang-key="daily_60d">1.0% يومياً</div>
+                        <button class="btn btn-outline select-plan" data-lang-key="select_plan">اختيار الخطة</button>
+                    </div>
+                </div>
+                <div class="offer-expired-message" id="offerExpiredMessage" style="display: none;">
+                    <p data-lang-key="first_deposit_ended">انتهى عرض الإيداع الأول.</p>
+                </div>
+            </section>
+
+            <!-- عرض خاص -->
+            <section class="card offer-card special-offer">
+                <div class="offer-content">
+                    <h2 data-lang-key="special_offer">عرض خاص محدود!</h2>
+                    <p data-lang-key="offer_description">خصم 20% على جميع الخطط لمدة محدودة:</p>
+                    <div class="countdown" id="countdown">15:00:00:00</div>
+                    <div class="offer-expired" id="offerExpired" style="display: none;">
+                        <span data-lang-key="offer_ended">انتهى العرض — سيتم إطلاق عرض جديد قريباً</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid var(--border-light);">
+            <a href="privacy.html" style="color: var(--text-gray); text-decoration: none; font-size: 14px;">
+                Privacy Policy
+            </a>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
